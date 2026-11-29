@@ -1,9 +1,0 @@
-I want to create a landing page for a sourcing company in China called Tanrom, this company provides a service where it finds a Chinese supplier or factory that can provide a product the client needs and then exports it to the client's country.
-I have provided the company's logo in this folder.
-
-What I need in the landing page are three basic sections,
-first a bried introuduction to the company,
-
-then examples of products the company has provided before (You can use mock descriptions for this section with empty images for now).
-
-and finally a contact us section with a text imput field where the client can write their request and then this request will be sent automatically to the company's email (You just need to focus on the visuals for this section and don't need to actually implement the sending logic)
