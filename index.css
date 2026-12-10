@@ -387,8 +387,13 @@ h2 {
     border-radius: 10px;
     border: 1px solid var(--line);
     box-shadow: 5px 5px 3px rgba(144, 147, 147, 0.25);
+    opacity: 0;
 }
 
+.process-step-animate .process-step {
+    animation: rise-in 700ms ease both;
+    animation-delay: calc(var(--index) * 300ms);
+}
 .process-step+.process-step {
     padding-left: 24px;
     border-left: 1px solid var(--line);
@@ -439,10 +444,47 @@ h2 {
     font-size: 14px;
 }
 
+.marquee {
+    width: 100%;
+    overflow: hidden;
+
+    transform: translateX(0);
+    transition: 0.5s ease-out;
+
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 10%,
+        black 90%,
+        transparent
+    );
+}
+
+.track {
+    display: flex;
+    gap: 2rem;
+    width: max-content;
+    animation: scroll 15s linear infinite;
+}
+
+.marquee:hover {
+    transform: translateX(-2%);
+}
+
+.marquee:hover .track {
+    animation-play-state:paused;
+}
+
 .project-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
+    gap: 2em;
+}
+
+@keyframes scroll {
+    to {
+        transform: translateX(calc(-50% - 1rem));
+    }
 }
 
 .project {
@@ -750,6 +792,24 @@ footer {
 
     .project-grid {
         gap: 13px;
+    }
+
+    .project-grid:nth-child(2) {
+        display: none;
+    }
+
+    .track {
+        width: auto;
+    }
+
+    .marquee {
+        width: auto;
+        mask-image: none;
+    }
+
+
+    .marquee, .track {
+        animation: none;
     }
 
     .project-info {

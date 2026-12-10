@@ -13,7 +13,9 @@
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
     rel="stylesheet">
+  <link rel="preload" href="wavesNegative.svg" as="image" type="image/svg+xml">
   <link href="index.css" rel="stylesheet">
+  <script src="index.js" defer></script>
 </head>
 
 <body>
@@ -64,17 +66,17 @@
             </div>
           </div>
           <div class="process" aria-label="How Tanrom works">
-            <article class="process-step">
+            <article class="process-step" style="--index: 1;">
               <div class="step-number">1 / FIND</div>
               <h3>We source the right fit</h3>
               <p>We look for capable manufacturers who match your product, quality, and order needs.</p>
             </article>
-            <article class="process-step">
+            <article class="process-step" style="--index: 2;">
               <div class="step-number">2 / VERIFY</div>
               <h3>We ensure quality</h3>
               <p>We make sure the finished product matches your exact specifications and quality standards.</p>
             </article>
-            <article class="process-step">
+            <article class="process-step" style="--index: 3;">
               <div class="step-number">3 / DELIVER</div>
               <h3>We get it moving</h3>
               <p>We coordinate export and shipping so your order can make its way to you.</p>
@@ -92,46 +94,92 @@
             </div>
             <p class="work-note">Illustrative examples of product categories we can help bring from idea to order.</p>
           </div>
-          <div class="project-grid">
-            <article class="project">
-              <div class="project-image" role="img" aria-label="Image placeholder for portable power station">
-                <span class="image-mark" aria-hidden="true">01</span>
-                <span class="image-caption">Product image coming soon</span>
+          <div class="marquee">
+            <div class="track">
+              <div class="project-grid">
+                <article class="project">
+                  <div class="project-image" role="img" aria-label="Image placeholder for portable power station">
+                    <span class="image-mark" aria-hidden="true">01</span>
+                    <span class="image-caption">Product image coming soon</span>
+                  </div>
+                  <div class="project-info">
+                    <div>
+                      <h3>Portable power stations</h3>
+                      <p>Supplier matching and export coordination for a compact energy range.</p>
+                    </div>
+                    <span class="project-type">Electronics</span>
+                  </div>
+                </article>
+                <article class="project">
+                  <div class="project-image" role="img" aria-label="Image placeholder for reusable drinkware">
+                    <span class="image-mark" aria-hidden="true">02</span>
+                    <span class="image-caption">Product image coming soon</span>
+                  </div>
+                  <div class="project-info">
+                    <div>
+                      <h3>Reusable drinkware</h3>
+                      <p>Custom finishes and packaging sourced for a growing retail brand.</p>
+                    </div>
+                    <span class="project-type">Lifestyle</span>
+                  </div>
+                </article>
+                <article class="project">
+                  <div class="project-image" role="img" aria-label="Image placeholder for retail display fixtures">
+                    <span class="image-mark" aria-hidden="true">03</span>
+                    <span class="image-caption">Product image coming soon</span>
+                  </div>
+                  <div class="project-info">
+                    <div>
+                      <h3>Retail display fixtures</h3>
+                      <p>Production partners found for made-to-spec shop floor displays.</p>
+                    </div>
+                    <span class="project-type">Retail</span>
+                  </div>
+                </article>
               </div>
-              <div class="project-info">
-                <div>
-                  <h3>Portable power stations</h3>
-                  <p>Supplier matching and export coordination for a compact energy range.</p>
-                </div>
-                <span class="project-type">Electronics</span>
+              
+              <div class="project-grid">
+                <article class="project">
+                  <div class="project-image" role="img" aria-label="Image placeholder for portable power station">
+                    <span class="image-mark" aria-hidden="true">01</span>
+                    <span class="image-caption">Product image coming soon</span>
+                  </div>
+                  <div class="project-info">
+                    <div>
+                      <h3>Portable power stations</h3>
+                      <p>Supplier matching and export coordination for a compact energy range.</p>
+                    </div>
+                    <span class="project-type">Electronics</span>
+                  </div>
+                </article>
+                <article class="project">
+                  <div class="project-image" role="img" aria-label="Image placeholder for reusable drinkware">
+                    <span class="image-mark" aria-hidden="true">02</span>
+                    <span class="image-caption">Product image coming soon</span>
+                  </div>
+                  <div class="project-info">
+                    <div>
+                      <h3>Reusable drinkware</h3>
+                      <p>Custom finishes and packaging sourced for a growing retail brand.</p>
+                    </div>
+                    <span class="project-type">Lifestyle</span>
+                  </div>
+                </article>
+                <article class="project">
+                  <div class="project-image" role="img" aria-label="Image placeholder for retail display fixtures">
+                    <span class="image-mark" aria-hidden="true">03</span>
+                    <span class="image-caption">Product image coming soon</span>
+                  </div>
+                  <div class="project-info">
+                    <div>
+                      <h3>Retail display fixtures</h3>
+                      <p>Production partners found for made-to-spec shop floor displays.</p>
+                    </div>
+                    <span class="project-type">Retail</span>
+                  </div>
+                </article>
               </div>
-            </article>
-            <article class="project">
-              <div class="project-image" role="img" aria-label="Image placeholder for reusable drinkware">
-                <span class="image-mark" aria-hidden="true">02</span>
-                <span class="image-caption">Product image coming soon</span>
-              </div>
-              <div class="project-info">
-                <div>
-                  <h3>Reusable drinkware</h3>
-                  <p>Custom finishes and packaging sourced for a growing retail brand.</p>
-                </div>
-                <span class="project-type">Lifestyle</span>
-              </div>
-            </article>
-            <article class="project">
-              <div class="project-image" role="img" aria-label="Image placeholder for retail display fixtures">
-                <span class="image-mark" aria-hidden="true">03</span>
-                <span class="image-caption">Product image coming soon</span>
-              </div>
-              <div class="project-info">
-                <div>
-                  <h3>Retail display fixtures</h3>
-                  <p>Production partners found for made-to-spec shop floor displays.</p>
-                </div>
-                <span class="project-type">Retail</span>
-              </div>
-            </article>
+            </div>
           </div>
         </div>
       </section>
