@@ -31,6 +31,7 @@ body {
 }
 
 .wrapper {
+    position: relative;
     height: 100vh;
     background: #1f489e;
     overflow-y: auto;
@@ -140,27 +141,28 @@ textarea {
     background: linear-gradient(300deg, rgb(21 55 124) 0%, rgb(21 55 124 / 30%) 70%, rgb(21 55 124 / 10%) 100%), linear-gradient(0deg, rgb(12 27 35 / 28%), transparent 48%);
 }
 
-/* .hero::after {
-    position: absolute;
-    inset: 30% 10% 0 0;
-    content: "";
-    background-image: url("tanrom logo no background.svg");
-    background-repeat: no-repeat;
-
-    background-size: 300%;
-    opacity: 0.08;
-} */
 
 .tanrom-bubbles {
-    position: absolute;
-    inset: 30% 0% 0 0;
-    content: "";
+    position: absolute; 
     opacity: 0.1;
-    z-index:0; 
+    inset: 20% 0% 0 0;
     width: 700px;
     height: 700px;
     transform: translateZ(-10px) scale(2);
 }
+
+.bubble-1 {
+    position: absolute;
+    opacity: 0.1;
+    width: 300px;
+    height: auto;
+    transform-origin: right center;
+    transform: translateZ(-5px);
+    right: 10%;
+    top: 70%;
+}
+
+
 
 .hero-content {
     position: relative;
@@ -289,7 +291,7 @@ h1 span {
 
 
 .intro {
-    --wave-mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201200%20120'%20preserveAspectRatio='none'%3E%3Cpath%20fill='black'%20d='M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z'%2F%3E%3C%2Fsvg%3E");
+    --wave-mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201200%20120'%20preserveAspectRatio='none'%3E%3Cpath%20fill='black'%20d='M0%2060C50%2052.146%20100%2044.343%20150%2038.787C200%2033.231%20250%2030%20300%2030C350%2030%20400%2033.231%20450%2038.787C500%2044.343%20550%2052.146%20600%2060C650%2067.854%20700%2075.657%20750%2081.213C800%2086.769%20850%2090%20900%2090C950%2090%201000%2086.769%201050%2081.213C1100%2075.657%201150%2067.854%201200%2060V120H0Z'%2F%3E%3C%2Fsvg%3E");
     padding: 150px 0 170px;
     margin-top: -100px;
     margin-bottom: -100px;
@@ -302,36 +304,68 @@ h1 span {
             transparent calc(100% - 100px));
 }
 
-.intro::before {
+.intro::before,
+.intro::after,
+.intro-wave-copy::before,
+.intro-wave-copy::after {
     position: absolute;
-    top: 5px;
     left: 0;
     width: 100%;
     height: 100px;
     content: "";
     background: var(--paper);
-    mask: var(--wave-mask) 0 0 / 100% 100% no-repeat;
+    mask: var(--wave-mask) 0 0 / 50% 100% repeat-x;
     pointer-events: none;
     min-width: 1000px;
 }
 
-.intro::after {
+.intro::before,
+.intro-wave-copy::before {
+    top: 5px;
+}
+
+.intro-wave-copy::before,
+.intro-wave-copy::after {
+    animation: intro-wave-scroll 30s linear infinite reverse;
+}
+
+.intro-wave-copy {
     position: absolute;
-    bottom: 5px;
-    left: 0;
-    width: 100%;
-    height: 100px;
-    content: "";
-    background: var(--paper);
-    mask: var(--wave-mask) 0 0 / 100% 100% no-repeat;
-    transform: rotate(180deg);
+    inset: 0;
+    z-index: 1;
+    opacity: 0.2;
     pointer-events: none;
-    min-width: 1000px;
+}
+
+.intro::after {
+    bottom: 5px;
+    transform: rotate(180deg);
+}
+
+.intro-wave-copy::after {
+    bottom: 5px;
+    transform: rotate(180deg);
+}
+
+.intro::before,
+.intro::after {
+    z-index: 0;
+    animation: intro-wave-scroll 30s linear infinite;
+}
+
+@keyframes intro-wave-scroll {
+    from {
+        mask-position: 0 0;
+    }
+
+    to {
+        mask-position: 100% 0;
+    }
 }
 
 .intro>.wrap {
     position: relative;
-    z-index: 1;
+    z-index: 2;
 }
 
 .intro-grid {
@@ -432,6 +466,13 @@ h2 {
     align-items: end;
     gap: 32px;
     margin-bottom: 43px;
+}
+
+.work-bottom {
+    display: flex;
+    align-items: end;
+    justify-content: end;
+    margin-top: 43px;
 }
 
 .work-top h2 {
@@ -723,6 +764,13 @@ footer {
         animation-duration: .01ms !important;
         transition-duration: .01ms !important;
     }
+
+    .intro::before,
+    .intro::after,
+    .intro-wave-copy::before,
+    .intro-wave-copy::after {
+        animation: none;
+    }
 }
 
 @media (max-width: 800px) {
@@ -761,6 +809,9 @@ footer {
     .contact {
         padding: 78px 0;
     }
+    .bubble-1 {
+        right: -200px;
+    }
 
     .intro-grid,
     .contact-grid {
@@ -795,23 +846,7 @@ footer {
         gap: 13px;
     }
 
-    .project-grid:nth-child(2) {
-        display: none;
-    }
 
-    .track {
-        width: auto;
-    }
-
-    .marquee {
-        width: auto;
-        mask-image: none;
-    }
-
-
-    .marquee, .track {
-        animation: none;
-    }
 
     .project-info {
         display: block;
@@ -865,6 +900,24 @@ footer {
     .work,
     .contact {
         padding: 68px 0;
+    }
+
+    .project-grid:nth-child(2) {
+        display: none;
+    }
+
+    .track {
+        width: auto;
+    }
+
+    .marquee {
+        width: auto;
+        mask-image: none;
+    }
+
+
+    .marquee, .track {
+        animation: none;
     }
 
     h2 {
